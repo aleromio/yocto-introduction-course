@@ -1,0 +1,24 @@
+# Toolchain download and install (aarch64--glibc--stable-2024.05-1)
+mkdir -p "$HOME/toolchains"
+wget -O /tmp/aarch64--glibc--stable-2024.05-1.tar.xz https://toolchains.bootlin.com/downloads/releases/toolchains/aarch64/tarballs/aarch64--glibc--stable-2024.05-1.tar.xz
+tar -xf /tmp/aarch64--glibc--stable-2024.05-1.tar.xz -C "$HOME/toolchains"
+
+# Environment setup
+export PATH="$HOME/toolchains/aarch64--glibc--stable-2024.05-1/bin:$PATH"
+export CROSS_COMPILE=aarch64-linux-
+aarch64-linux-gcc --version
+
+# Make clean and build
+make clean
+make
+
+
+# Files inspection
+file hello libmessage.so
+
+# Readelf inspections
+aarch64-linux-readelf -d hello
+aarch64-linux-readelf -d libmessage.so
+aarch64-linux-readelf -s hello
+aarch64-linux-readelf -s libmessage.so 
+aarch64-linux-readelf -d hello | grep -E 'RPATH|RUNPATH'
