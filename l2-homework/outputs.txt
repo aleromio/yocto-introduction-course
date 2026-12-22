@@ -1,0 +1,555 @@
+
+
+- Task 1.1:
+
+aleromio@alejandro-Laptop:~/curso-yocto/workspace$ git clone --depth 1 --branch v2024.10 https://source.denx.de/u-boot/u-boot.git
+Cloning into 'u-boot'...
+warning: redirecting to https://git.u-boot-project.org//u-boot/u-boot.git/
+remote: Enumerating objects: 33895, done.
+remote: Counting objects: 100% (33895/33895), done.
+remote: Compressing objects: 100% (29759/29759), done.
+remote: Total 33895 (delta 5981), reused 17401 (delta 3662), pack-reused 0 (from 0)
+Receiving objects: 100% (33895/33895), 40.89 MiB | 287.00 KiB/s, done.
+Resolving deltas: 100% (5981/5981), done.
+Note: switching to 'f919c3a889f0ec7d63a48b5d0ed064386b0980bd'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+Updating files: 100% (32407/32407), done.
+aleromio@alejandro-Laptop:~/curso-yocto/workspace$ ls
+u-boot  yocto-introduction-course
+aleromio@alejandro-Laptop:~/curso-yocto/workspace$ cd u-boot/
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot$ ls
+api    cmd        disk     env       Kbuild    MAINTAINERS  README
+arch   common     doc      examples  Kconfig   Makefile     scripts
+board  config.mk  drivers  fs        lib       net          test
+boot   configs    dts      include   Licenses  post         tools
+
+
+- Task 1.2: 
+
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot$ diff configs/rpi_4_defconfig configs/rpi_arm64_defconfig
+1a2
+> CONFIG_POSITION_INDEPENDENT=y
+3,6c4
+< CONFIG_TEXT_BASE=0x00080000
+< CONFIG_TARGET_RPI_4=y
+< CONFIG_HAS_CUSTOM_SYS_INIT_SP_ADDR=y
+< CONFIG_CUSTOM_SYS_INIT_SP_ADDR=0x7fffe30
+---
+> CONFIG_TARGET_RPI_ARM64=y
+23d20
+< CONFIG_CMD_DFU=y
+30d26
+< CONFIG_SYS_RELOC_GD_ENV_ADDR=y
+34,36d29
+< CONFIG_DFU_MMC=y
+< CONFIG_SYS_DFU_DATA_BUF_SIZE=0x100000
+< CONFIG_SYS_DFU_MAX_FILE_SIZE=0x200000
+40a34
+> CONFIG_MMC_SDHCI_BCMSTB=y
+51d44
+< CONFIG_DM_USB_GADGET=y
+53a47
+> CONFIG_USB_DWC2=y
+55,60c49,51
+< CONFIG_USB_GADGET=y
+< CONFIG_USB_GADGET_MANUFACTURER="FSL"
+< CONFIG_USB_GADGET_VENDOR_NUM=0x0525
+< CONFIG_USB_GADGET_PRODUCT_NUM=0xa4a5
+< CONFIG_USB_GADGET_DWC2_OTG=y
+< CONFIG_USB_GADGET_DOWNLOAD=y
+---
+> CONFIG_USB_HOST_ETHER=y
+> CONFIG_USB_ETHER_LAN78XX=y
+> CONFIG_USB_ETHER_SMSC95XX=y
+
+
+- Task 1.3:
+
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot$     sudo apt-get install bc bison build-essential coccinelle \
+      device-tree-compiler dfu-util efitools flex gdisk graphviz imagemagick \
+      liblz4-tool libgnutls28-dev libguestfs-tools libncurses-dev \
+      libpython3-dev libsdl2-dev libssl-dev lz4 lzma lzma-alone openssl \
+      pkg-config python3 python3-asteval python3-coverage python3-filelock \
+      python3-pkg-resources python3-pycryptodome python3-pyelftools \
+      python3-pytest python3-pytest-xdist python3-sphinxcontrib.apidoc \
+      python3-sphinx-rtd-theme python3-subunit python3-testtools \
+      python3-virtualenv swig uuid-dev
+[sudo] password for aleromio: 
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+
+-----
+
+Processing triggers for libc-bin (2.39-0ubuntu8.13)…
+Setting up python3-sphinx (7.2.6-6)…
+Setting up python3-sphinxcontrib.apidoc (0.3.0-2ubuntu1)…
+Setting up python3-sphinxcontrib.jquery (4.1-5)…
+Setting up python3-sphinx-rtd-theme (2.0.0+dfsg-1)…
+
+
+-Task 1.4 and 1.5:
+
+leromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot$ make O=build rpi_arm64_defconfig
+make[1]: Entering directory '/home/aleromio/curso-yocto/workspace/u-boot/build'
+  GEN     Makefile
+  YACC    scripts/kconfig/zconf.tab.c
+  LEX     scripts/kconfig/zconf.lex.c
+  HOSTCC  scripts/kconfig/zconf.tab.o
+  HOSTLD  scripts/kconfig/conf
+#
+# configuration written to .config
+#
+make[1]: Leaving directory '/home/aleromio/curso-yocto/workspace/u-boot/build'
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot$ la
+api                   boot              common     doc      examples                .git            .gitlab-ci.yml  lib          Makefile  .readthedocs.yml
+arch                  build             config.mk  drivers  fs                      .gitattributes  include         Licenses     net       scripts
+.azure-pipelines.yml  .checkpatch.conf  configs    dts      .get_maintainer.conf    .github         Kbuild          .mailmap     post      test
+board                 cmd               disk       env      .get_maintainer.ignore  .gitignore      Kconfig         MAINTAINERS  README    tools
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot$ cd b
+board/ boot/  build/ 
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot$ cd build/
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot/build$ ls
+generated_defconfig  Makefile  scripts  source
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot/build$ ls -la
+total 64
+drwxrwxr-x  3 aleromio aleromio  4096 Dec 22 13:31 .
+drwxrwxr-x 27 aleromio aleromio  4096 Dec 22 13:20 ..
+-rw-rw-r--  1 aleromio aleromio 44974 Dec 22 13:31 .config
+-rw-rw-r--  1 aleromio aleromio  1417 Dec 22 13:31 generated_defconfig
+-rw-rw-r--  1 aleromio aleromio   347 Dec 22 13:31 Makefile
+drwxrwxr-x  4 aleromio aleromio  4096 Dec 22 13:20 scripts
+lrwxrwxrwx  1 aleromio aleromio     2 Dec 22 13:31 source -> ..
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot/build$ cd ..
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot$ export PATH="$HOME/toolchains/aarch64--glibc--stable-2024.05-1/bin:$PATH"
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot$ export CROSS_COMPILE=aarch64-linux-          
+
+
+Task 1.6:
+
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot/build$ make -j$(nproc)
+  GEN     Makefile
+scripts/kconfig/conf  --syncconfig Kconfig
+  UPD     include/config.h
+  CFG     u-boot.cfg
+  GEN     include/autoconf.mk.dep
+  GEN     include/autoconf.mk
+  GEN     Makefile
+  UPD     include/generated/dt.h
+  ENVC    include/generated/env.txt
+
+---
+
+DTC     arch/arm/dts/bcm2837-rpi-3-a-plus.dtb
+  DTC     arch/arm/dts/bcm2837-rpi-3-b.dtb
+  DTC     arch/arm/dts/bcm2837-rpi-3-b-plus.dtb
+  DTC     arch/arm/dts/bcm2837-rpi-cm3-io3.dtb
+  DTC     arch/arm/dts/bcm2711-rpi-4-b.dtb
+  SHIPPED dts/dt.dtb
+  COPY    u-boot.dtb
+  OFCHK   .config
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot/build$ ls
+arch   boot  common  drivers  env       fs                   include  Makefile  scripts  System.map  u-boot      u-boot.cfg  u-boot.lds  u-boot-nodtb.bin  u-boot.sym
+board  cmd   disk    dts      examples  generated_defconfig  lib      net       source   tools       u-boot.bin  u-boot.dtb  u-boot.map  u-boot.srec
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot/build$ aarch64-linux-readelf -l u-boot
+
+Elf file type is DYN (Shared object file)
+Entry point 0x0
+There are 2 program headers, starting at offset 64
+
+Program Headers:
+  Type           Offset             VirtAddr           PhysAddr
+                 FileSiz            MemSiz              Flags  Align
+  LOAD           0x0000000000010000 0x0000000000000000 0x0000000000000000
+                 0x000000000009a968 0x00000000000a4c80  RWE    0x10000
+  GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000
+                 0x0000000000000000 0x0000000000000000  RW     0x10
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .text .efi_runtime .text_rest .rodata .hash .data .got .got.plt __u_boot_list .efi_runtime_rel .rela.dyn .bss 
+   01     
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot/build$ file u-boot
+u-boot: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), statically linked, with debug_info, not stripped
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot/build$ file u-boot.
+u-boot.bin   u-boot.cfg   u-boot.dtb   u-boot.lds   u-boot.map   u-boot.srec  u-boot.sym   
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot/build$ file u-boot.bin 
+u-boot.bin: PCX ver. 2.5 image data bounding box [8223, 54531] - [0, 0], 254 planes each of 20-bit uncompressed
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot/build$ cd arch/arm/
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot/build/arch/arm$ ls
+cpu  dts  lib  mach-bcm283x
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot/build/arch/arm$ cd dts/
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot/build/arch/arm/dts$ ls
+bcm2711-rpi-4-b.dtb  bcm2835-rpi-a-plus.dtb  bcm2835-rpi-b-plus.dtb  bcm2835-rpi-cm1-io1.dtb  bcm2835-rpi-zero-w.dtb  bcm2837-rpi-3-a-plus.dtb  bcm2837-rpi-3-b-plus.dtb
+bcm2835-rpi-a.dtb    bcm2835-rpi-b.dtb       bcm2835-rpi-b-rev2.dtb  bcm2835-rpi-zero.dtb     bcm2836-rpi-2-b.dtb     bcm2837-rpi-3-b.dtb       bcm2837-rpi-cm3-io3.dtb
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot/build/arch/arm/dts$ 
+
+
+
+Task 2.1:
+
+aleromio@alejandro-Laptop:~/curso-yocto/workspace$ git clone --depth=1 --single-branch --branch master https://github.com/raspberrypi/firmware.git
+Cloning into 'firmware'...
+remote: Enumerating objects: 12019, done.
+remote: Counting objects: 100% (12019/12019), done.
+remote: Compressing objects: 100% (10703/10703), done.
+remote: Total 12019 (delta 437), reused 11833 (delta 397), pack-reused 0 (from 0)
+Receiving objects: 100% (12019/12019), 160.19 MiB | 1.38 MiB/s, done.
+Resolving deltas: 100% (437/437), done.
+aleromio@alejandro-Laptop:~/curso-yocto/workspace$ ls
+firmware  u-boot  yocto-introduction-course
+
+
+Task 2.2:
+
+aleromio@alejandro-Laptop:~/curso-yocto/workspace$ cd u-boot/build/arch/arm/dts/
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot/build/arch/arm/dts$ ls
+bcm2711-rpi-4-b.dtb  bcm2835-rpi-a-plus.dtb  bcm2835-rpi-b-plus.dtb  bcm2835-rpi-cm1-io1.dtb  bcm2835-rpi-zero-w.dtb  bcm2837-rpi-3-a-plus.dtb  bcm2837-rpi-3-b-plus.dtb
+bcm2835-rpi-a.dtb    bcm2835-rpi-b.dtb       bcm2835-rpi-b-rev2.dtb  bcm2835-rpi-zero.dtb     bcm2836-rpi-2-b.dtb     bcm2837-rpi-3-b.dtb       bcm2837-rpi-cm3-io3.dtb
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot/build/arch/arm/dts$ cp bcm2711-rpi-4-b.dtb /home/aleromio/curso-yocto/workspace/rpi-boot/
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot/build/arch/arm/dts$ cd ..
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot/build/arch/arm$ cd ..
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot/build/arch$ cd ..
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot/build$ ls
+arch   boot  common  drivers  env       fs                   include  Makefile  scripts  System.map  u-boot      u-boot.cfg  u-boot.lds  u-boot-nodtb.bin  u-boot.sym
+board  cmd   disk    dts      examples  generated_defconfig  lib      net       source   tools       u-boot.bin  u-boot.dtb  u-boot.map  u-boot.srec
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot/build$ cp
+cp: missing file operand
+Try 'cp --help' for more information.
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot/build$ 
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot/build$ cp u-boot.bin /home/aleromio/curso-yocto/workspace/rpi-boot/
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot/build$ cd ..
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot$ cd ..
+aleromio@alejandro-Laptop:~/curso-yocto/workspace$ cd rpi-boot/
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/rpi-boot$ ls
+bcm2711-rpi-4-b.dtb  u-boot.bin
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/rpi-boot$ cd ..
+aleromio@alejandro-Laptop:~/curso-yocto/workspace$ cd firmware/
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/firmware$ ls
+boot  extra  modules  README.md
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/firmware$ cd boot/
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/firmware/boot$ ls
+bcm2708-rpi-b.dtb       bcm2709-rpi-cm2.dtb       bcm2710-rpi-zero-2-w.dtb  bcm2711-rpi-zero-3-w.dtb   bcm2712-rpi-cm5l-cm4io.dtb  fixup4x.dat      kernel7l.img      start4db.elf
+bcm2708-rpi-b-plus.dtb  bcm2710-rpi-2-b.dtb       bcm2711-rpi-400.dtb       bcm2712d0-rpi-5-b.dtb      bcm2712-rpi-cm5l-cm5io.dtb  fixup_cd.dat     kernel8.img       start4.elf
+bcm2708-rpi-b-rev1.dtb  bcm2710-rpi-3-b.dtb       bcm2711-rpi-4-a.dtb       bcm2712-d-rpi-5-b.dtb      bootcode.bin                fixup.dat        kernel8_rt.img    start4x.elf
+bcm2708-rpi-cm.dtb      bcm2710-rpi-3-b-plus.dtb  bcm2711-rpi-4-b.dtb       bcm2712-rpi-500.dtb        COPYING.linux               fixup_db.dat     kernel.img        start_cd.elf
+bcm2708-rpi-zero.dtb    bcm2710-rpi-cm0.dtb       bcm2711-rpi-cm4.dtb       bcm2712-rpi-5-b.dtb        fixup4cd.dat                fixup_x.dat      LICENCE.broadcom  start_db.elf
+bcm2708-rpi-zero-w.dtb  bcm2710-rpi-cm3.dtb       bcm2711-rpi-cm4-io.dtb    bcm2712-rpi-cm5-cm4io.dtb  fixup4.dat                  kernel_2712.img  overlays          start.elf
+bcm2709-rpi-2-b.dtb     bcm2710-rpi-zero-2.dtb    bcm2711-rpi-cm4s.dtb      bcm2712-rpi-cm5-cm5io.dtb  fixup4db.dat                kernel7.img      start4cd.elf      start_x.elf
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/firmware/boot$ cd overlays/
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/firmware/boot/overlays$ ls
+act-led.dtbo                            gpclk-pi5.dtbo                   imx708.dtbo                        pitft35-resistive.dtbo          spi-gpio40-45.dtbo
+adafruit18.dtbo                         gpio-charger.dtbo                interludeaudio-analog.dtbo         pivision.dtbo                   spi-rtc.dtbo
+adafruit-st7735r.dtbo                   gpio-fan.dtbo                    interludeaudio-digital.dtbo        pps-gpio.dtbo                   ssd1306.dtbo
+adau1977-adc.dtbo                       gpio-hog.dtbo                    iqaudio-codec.dtbo                 pps-rp1.dtbo                    ssd1306-spi.dtbo
+adau7002-simple.dtbo                    gpio-ir.dtbo                     iqaudio-dac.dtbo                   proto-codec.dtbo                ssd1327-spi.dtbo
+ads1015.dtbo                            gpio-ir-tx.dtbo                  iqaudio-dacplus.dtbo               pwm1.dtbo                       ssd1331-spi.dtbo
+ads1115.dtbo                            gpio-key.dtbo                    iqaudio-digi-wm8804-audio.dtbo     pwm-2chan.dtbo                  ssd1351-spi.dtbo
+ads7846.dtbo                            gpio-led.dtbo                    iqs550.dtbo                        pwm.dtbo                        starvis2.dtbo
+adv7282m.dtbo                           gpio-no-bank0-irq.dtbo           irs1125.dtbo                       pwm-fan.dtbo                    sunfounder-pipower3.dtbo
+adv728x-m.dtbo                          gpio-no-irq.dtbo                 i-sabre-q2m.dtbo                   pwm-gpio.dtbo                   sunfounder-pironman5.dtbo
+akkordion-iqdacplus.dtbo                gpio-poweroff.dtbo               jedec-spi-nor.dtbo                 pwm-gpio-fan.dtbo               superaudioboard.dtbo
+allo-boss2-dac-audio.dtbo               gpio-shutdown.dtbo               justboom-both.dtbo                 pwm-ir-tx.dtbo                  sx150x.dtbo
+allo-boss-dac-pcm512x-audio.dtbo        hat_map.dtb                      justboom-dac.dtbo                  pwm-pio.dtbo                    tc358743-audio.dtbo
+allo-digione.dtbo                       hd44780-i2c-lcd.dtbo             justboom-digi.dtbo                 qca7000.dtbo                    tc358743.dtbo
+allo-katana-dac-audio.dtbo              hd44780-lcd.dtbo                 ltc294x.dtbo                       qca7000-uart0.dtbo              tc358743-pi5.dtbo
+allo-piano-dac-pcm512x-audio.dtbo       hdmi-backlight-hwhack-gpio.dtbo  max98357a.dtbo                     ramoops.dtbo                    tinylcd35.dtbo
+allo-piano-dac-plus-pcm512x-audio.dtbo  hifiberry-adc8x.dtbo             maxtherm.dtbo                      ramoops-pi4.dtbo                tpm-slb9670.dtbo
+anyspi.dtbo                             hifiberry-adc.dtbo               mbed-dac.dtbo                      ramoops-pi5.dtbo                tpm-slb9673.dtbo
+apds9960.dtbo                           hifiberry-amp100.dtbo            mcp23017.dtbo                      README                          uart0.dtbo
+applepi-dac.dtbo                        hifiberry-amp3.dtbo              mcp23s17.dtbo                      rootmaster.dtbo                 uart0-pi5.dtbo
+arducam-64mp.dtbo                       hifiberry-amp4pro.dtbo           mcp2515-can0.dtbo                  rotary-encoder.dtbo             uart1.dtbo
+arducam-pivariety.dtbo                  hifiberry-amp.dtbo               mcp2515-can1.dtbo                  rp1-pio-uart.dtbo               uart1-pi5.dtbo
+at86rf233.dtbo                          hifiberry-dac8x.dtbo             mcp2515.dtbo                       rpi-backlight.dtbo              uart2.dtbo
+audioinjector-addons.dtbo               hifiberry-dac.dtbo               mcp251xfd.dtbo                     rpi-codeczero.dtbo              uart2-pi5.dtbo
+audioinjector-bare-i2s.dtbo             hifiberry-dacplusadc.dtbo        mcp3008.dtbo                       rpi-dacplus.dtbo                uart3.dtbo
+audioinjector-isolated-soundcard.dtbo   hifiberry-dacplusadcpro.dtbo     mcp3202.dtbo                       rpi-dacpro.dtbo                 uart3-pi5.dtbo
+audioinjector-ultra.dtbo                hifiberry-dacplusdsp.dtbo        mcp342x.dtbo                       rpi-digiampplus.dtbo            uart4.dtbo
+audioinjector-wm8731-audio.dtbo         hifiberry-dacplus.dtbo           media-center.dtbo                  rpi-ft5406.dtbo                 uart4-pi5.dtbo
+audiosense-pi.dtbo                      hifiberry-dacplushd.dtbo         merus-amp.dtbo                     rpi-fw-uart.dtbo                uart5.dtbo
+audremap.dtbo                           hifiberry-dacplus-pro.dtbo       midi-uart0.dtbo                    rpi-poe.dtbo                    udrc.dtbo
+audremap-pi5.dtbo                       hifiberry-dacplus-std.dtbo       midi-uart0-pi5.dtbo                rpi-poe-plus.dtbo               ugreen-dabboard.dtbo
+balena-fin.dtbo                         hifiberry-digi.dtbo              midi-uart1.dtbo                    rpi-power-hat-b.dtbo            upstream.dtbo
+bcm2712d0.dtbo                          hifiberry-digi-pro.dtbo          midi-uart1-pi5.dtbo                rpi-power-hat-t.dtbo            upstream-pi4.dtbo
+camera-mux-2port.dtbo                   hifiberry-studio-dac8x.dtbo      midi-uart2.dtbo                    rpi-sense.dtbo                  vc4-fkms-v3d.dtbo
+camera-mux-4port.dtbo                   hifiberry-studio-dac8x-pro.dtbo  midi-uart2-pi5.dtbo                rpi-sense-v2.dtbo               vc4-fkms-v3d-pi4.dtbo
+cap1106.dtbo                            hifiberry-studio-digi.dtbo       midi-uart3.dtbo                    rpi-tv.dtbo                     vc4-kms-dpi-generic.dtbo
+chipcap2.dtbo                           highperi.dtbo                    midi-uart3-pi5.dtbo                rra-digidac1-wm8741-audio.dtbo  vc4-kms-dpi-hyperpixel2r.dtbo
+chipdip-dac.dtbo                        hy28a.dtbo                       midi-uart4.dtbo                    rt5616.dtbo                     vc4-kms-dpi-hyperpixel4.dtbo
+cirrus-wm5102.dtbo                      hy28b-2017.dtbo                  midi-uart4-pi5.dtbo                sainsmart18.dtbo                vc4-kms-dpi-hyperpixel4sq.dtbo
+cma.dtbo                                hy28b.dtbo                       midi-uart5.dtbo                    sc16is750-i2c.dtbo              vc4-kms-dpi-panel.dtbo
+cm-swap-i2c0.dtbo                       i2c0.dtbo                        minipitft13.dtbo                   sc16is752-i2c.dtbo              vc4-kms-dsi-7inch.dtbo
+crystalfontz-cfa050_pi_m.dtbo           i2c0-pi5.dtbo                    miniuart-bt.dtbo                   sc16is75x-spi.dtbo              vc4-kms-dsi-edatec-panel-070c.dtbo
+cutiepi-panel.dtbo                      i2c1.dtbo                        mipi-dbi-spi.dtbo                  sdhost.dtbo                     vc4-kms-dsi-edatec-panel-101c.dtbo
+dacberry400.dtbo                        i2c1-pi5.dtbo                    mira016.dtbo                       sdio.dtbo                       vc4-kms-dsi-generic.dtbo
+dacberry-one.dtbo                       i2c2-pi5.dtbo                    mira220.dtbo                       sdio-pi5.dtbo                   vc4-kms-dsi-ili79600-10-1inch.dtbo
+dacberry-oneplus.dtbo                   i2c3.dtbo                        mlx90640.dtbo                      seeed-can-fd-hat-v1.dtbo        vc4-kms-dsi-ili79600-13inch.dtbo
+dht11.dtbo                              i2c3-pi5.dtbo                    mmc.dtbo                           seeed-can-fd-hat-v2.dtbo        vc4-kms-dsi-ili9881-5inch.dtbo
+dionaudio-kiwi.dtbo                     i2c4.dtbo                        mz61581.dtbo                       sh1106-spi.dtbo                 vc4-kms-dsi-ili9881-7inch.dtbo
+dionaudio-loco.dtbo                     i2c5.dtbo                        nospi10.dtbo                       si446x-spi0.dtbo                vc4-kms-dsi-lt070me05000.dtbo
+dionaudio-loco-v2.dtbo                  i2c6.dtbo                        ov2311.dtbo                        sixfab_m1m.dtbo                 vc4-kms-dsi-lt070me05000-v2.dtbo
+disable-bt.dtbo                         i2c-bcm2708.dtbo                 ov5647.dtbo                        smi-dev.dtbo                    vc4-kms-dsi-tdo-panel.dtbo
+disable-bt-pi5.dtbo                     i2c-fan.dtbo                     ov64a40.dtbo                       smi.dtbo                        vc4-kms-dsi-waveshare-800x480.dtbo
+disable-emmc2.dtbo                      i2c-gpio.dtbo                    ov7251.dtbo                        smi-nand.dtbo                   vc4-kms-dsi-waveshare-panel.dtbo
+disable-wifi.dtbo                       i2c-mux.dtbo                     ov9281.dtbo                        spdif-gpio21.dtbo               vc4-kms-dsi-waveshare-panel-v2.dtbo
+disable-wifi-pi5.dtbo                   i2c-pwm-pca9685a.dtbo            overlay_map.dtb                    spi0-0cs.dtbo                   vc4-kms-kippah-7inch.dtbo
+dpi18cpadhi.dtbo                        i2c-rtc.dtbo                     papirus.dtbo                       spi0-1cs.dtbo                   vc4-kms-v3d.dtbo
+dpi18.dtbo                              i2c-rtc-gpio.dtbo                pca953x.dtbo                       spi0-1cs-inverted.dtbo          vc4-kms-v3d-pi4.dtbo
+dpi24.dtbo                              i2c-sensor.dtbo                  pcf857x.dtbo                       spi0-2cs.dtbo                   vc4-kms-v3d-pi5.dtbo
+draws.dtbo                              i2s-dac.dtbo                     pcie-32bit-dma.dtbo                spi1-1cs.dtbo                   vc4-kms-vga666.dtbo
+draws-pi5.dtbo                          i2s-gpio28-31.dtbo               pcie-32bit-dma-pi5.dtbo            spi1-2cs.dtbo                   vd55g1.dtbo
+dwc2.dtbo                               i2s-master-dac.dtbo              pciex1-compat-pi5.dtbo             spi1-3cs.dtbo                   vd56g3.dtbo
+dwc-otg-deprecated.dtbo                 ilitek251x.dtbo                  pibell.dtbo                        spi2-1cs.dtbo                   vd65g4.dtbo
+ed-backlight-pwm.dtbo                   ilitek-ts-i2c.dtbo               pifacedigital.dtbo                 spi2-1cs-pi5.dtbo               vd66gy.dtbo
+ed-backlight-pwm-pi5.dtbo               imx219.dtbo                      pifi-40.dtbo                       spi2-2cs.dtbo                   vec-gpio-pi5.dtbo
+ed-ipc.dtbo                             imx258.dtbo                      pifi-dac-hd.dtbo                   spi2-2cs-pi5.dtbo               vga666.dtbo
+edt-ft5406.dtbo                         imx283.dtbo                      pifi-dac-zero.dtbo                 spi2-3cs.dtbo                   vl805.dtbo
+enc28j60.dtbo                           imx290.dtbo                      pifi-mini-210.dtbo                 spi3-1cs.dtbo                   w1-gpio.dtbo
+enc28j60-spi2.dtbo                      imx296.dtbo                      piglow.dtbo                        spi3-1cs-pi5.dtbo               w1-gpio-pi5.dtbo
+exc3000.dtbo                            imx327.dtbo                      pimidi.dtbo                        spi3-2cs.dtbo                   w1-gpio-pullup.dtbo
+ezsound-6x8iso.dtbo                     imx335.dtbo                      pineboards-hat-ai.dtbo             spi3-2cs-pi5.dtbo               w1-gpio-pullup-pi5.dtbo
+fbtft.dtbo                              imx355.dtbo                      pineboards-hatdrive-poe-plus.dtbo  spi4-1cs.dtbo                   w5500.dtbo
+fe-pi-audio.dtbo                        imx378.dtbo                      piscreen2r.dtbo                    spi4-2cs.dtbo                   watterott-display.dtbo
+fsm-demo.dtbo                           imx415.dtbo                      piscreen.dtbo                      spi5-1cs.dtbo                   waveshare-can-fd-hat-mode-a.dtbo
+gc9a01.dtbo                             imx462.dtbo                      pisound.dtbo                       spi5-1cs-pi5.dtbo               waveshare-can-fd-hat-mode-b.dtbo
+geekworm-x120x.dtbo                     imx477.dtbo                      pisound-micro.dtbo                 spi5-2cs.dtbo                   wifimac.dtbo
+ghost-amp.dtbo                          imx500.dtbo                      pisound-pi5.dtbo                   spi5-2cs-pi5.dtbo               wittypi.dtbo
+goodix.dtbo                             imx500-pi5.dtbo                  pitft22.dtbo                       spi6-1cs.dtbo                   wm8960-soundcard.dtbo
+googlevoicehat-soundcard.dtbo           imx519.dtbo                      pitft28-capacitive.dtbo            spi6-2cs.dtbo                   ws2812-pio.dtbo
+gpclk.dtbo                              imx662.dtbo                      pitft28-resistive.dtbo             spi-gpio35-39.dtbo
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/firmware/boot/overlays$ cp disable-bt.dtbo /home/aleromio/curso-yocto/workspace/rpi-boot/
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/firmware/boot/overlays$ cd ..
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/firmware/boot$ ls
+bcm2708-rpi-b.dtb       bcm2709-rpi-cm2.dtb       bcm2710-rpi-zero-2-w.dtb  bcm2711-rpi-zero-3-w.dtb   bcm2712-rpi-cm5l-cm4io.dtb  fixup4x.dat      kernel7l.img      start4db.elf
+bcm2708-rpi-b-plus.dtb  bcm2710-rpi-2-b.dtb       bcm2711-rpi-400.dtb       bcm2712d0-rpi-5-b.dtb      bcm2712-rpi-cm5l-cm5io.dtb  fixup_cd.dat     kernel8.img       start4.elf
+bcm2708-rpi-b-rev1.dtb  bcm2710-rpi-3-b.dtb       bcm2711-rpi-4-a.dtb       bcm2712-d-rpi-5-b.dtb      bootcode.bin                fixup.dat        kernel8_rt.img    start4x.elf
+bcm2708-rpi-cm.dtb      bcm2710-rpi-3-b-plus.dtb  bcm2711-rpi-4-b.dtb       bcm2712-rpi-500.dtb        COPYING.linux               fixup_db.dat     kernel.img        start_cd.elf
+bcm2708-rpi-zero.dtb    bcm2710-rpi-cm0.dtb       bcm2711-rpi-cm4.dtb       bcm2712-rpi-5-b.dtb        fixup4cd.dat                fixup_x.dat      LICENCE.broadcom  start_db.elf
+bcm2708-rpi-zero-w.dtb  bcm2710-rpi-cm3.dtb       bcm2711-rpi-cm4-io.dtb    bcm2712-rpi-cm5-cm4io.dtb  fixup4.dat                  kernel_2712.img  overlays          start.elf
+bcm2709-rpi-2-b.dtb     bcm2710-rpi-zero-2.dtb    bcm2711-rpi-cm4s.dtb      bcm2712-rpi-cm5-cm5io.dtb  fixup4db.dat                kernel7.img      start4cd.elf      start_x.elf
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/firmware/boot$ cp bootcode.bin /home/aleromio/curso-yocto/workspace/rpi-boot/
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/firmware/boot$ ls
+bcm2708-rpi-b.dtb       bcm2709-rpi-cm2.dtb       bcm2710-rpi-zero-2-w.dtb  bcm2711-rpi-zero-3-w.dtb   bcm2712-rpi-cm5l-cm4io.dtb  fixup4x.dat      kernel7l.img      start4db.elf
+bcm2708-rpi-b-plus.dtb  bcm2710-rpi-2-b.dtb       bcm2711-rpi-400.dtb       bcm2712d0-rpi-5-b.dtb      bcm2712-rpi-cm5l-cm5io.dtb  fixup_cd.dat     kernel8.img       start4.elf
+bcm2708-rpi-b-rev1.dtb  bcm2710-rpi-3-b.dtb       bcm2711-rpi-4-a.dtb       bcm2712-d-rpi-5-b.dtb      bootcode.bin                fixup.dat        kernel8_rt.img    start4x.elf
+bcm2708-rpi-cm.dtb      bcm2710-rpi-3-b-plus.dtb  bcm2711-rpi-4-b.dtb       bcm2712-rpi-500.dtb        COPYING.linux               fixup_db.dat     kernel.img        start_cd.elf
+bcm2708-rpi-zero.dtb    bcm2710-rpi-cm0.dtb       bcm2711-rpi-cm4.dtb       bcm2712-rpi-5-b.dtb        fixup4cd.dat                fixup_x.dat      LICENCE.broadcom  start_db.elf
+bcm2708-rpi-zero-w.dtb  bcm2710-rpi-cm3.dtb       bcm2711-rpi-cm4-io.dtb    bcm2712-rpi-cm5-cm4io.dtb  fixup4.dat                  kernel_2712.img  overlays          start.elf
+bcm2709-rpi-2-b.dtb     bcm2710-rpi-zero-2.dtb    bcm2711-rpi-cm4s.dtb      bcm2712-rpi-cm5-cm5io.dtb  fixup4db.dat                kernel7.img      start4cd.elf      start_x.elf
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/firmware/boot$ cd ..
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/firmware$ cd ..
+aleromio@alejandro-Laptop:~/curso-yocto/workspace$ cd rpi-boot/
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/rpi-boot$ ls
+bcm2711-rpi-4-b.dtb  bootcode.bin  disable-bt.dtbo  u-boot.bin
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/rpi-boot$ cd ~/curso-yocto/workspace/firmware/boot
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/firmware/boot$ ls
+bcm2708-rpi-b.dtb       bcm2709-rpi-cm2.dtb       bcm2710-rpi-zero-2-w.dtb  bcm2711-rpi-zero-3-w.dtb   bcm2712-rpi-cm5l-cm4io.dtb  fixup4x.dat      kernel7l.img      start4db.elf
+bcm2708-rpi-b-plus.dtb  bcm2710-rpi-2-b.dtb       bcm2711-rpi-400.dtb       bcm2712d0-rpi-5-b.dtb      bcm2712-rpi-cm5l-cm5io.dtb  fixup_cd.dat     kernel8.img       start4.elf
+bcm2708-rpi-b-rev1.dtb  bcm2710-rpi-3-b.dtb       bcm2711-rpi-4-a.dtb       bcm2712-d-rpi-5-b.dtb      bootcode.bin                fixup.dat        kernel8_rt.img    start4x.elf
+bcm2708-rpi-cm.dtb      bcm2710-rpi-3-b-plus.dtb  bcm2711-rpi-4-b.dtb       bcm2712-rpi-500.dtb        COPYING.linux               fixup_db.dat     kernel.img        start_cd.elf
+bcm2708-rpi-zero.dtb    bcm2710-rpi-cm0.dtb       bcm2711-rpi-cm4.dtb       bcm2712-rpi-5-b.dtb        fixup4cd.dat                fixup_x.dat      LICENCE.broadcom  start_db.elf
+bcm2708-rpi-zero-w.dtb  bcm2710-rpi-cm3.dtb       bcm2711-rpi-cm4-io.dtb    bcm2712-rpi-cm5-cm4io.dtb  fixup4.dat                  kernel_2712.img  overlays          start.elf
+bcm2709-rpi-2-b.dtb     bcm2710-rpi-zero-2.dtb    bcm2711-rpi-cm4s.dtb      bcm2712-rpi-cm5-cm5io.dtb  fixup4db.dat                kernel7.img      start4cd.elf      start_x.elf
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/firmware/boot$ cp fixup4.dat ~/curso-yocto/workspace/rpi-boot/
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/firmware/boot$ cp start4.elf ~/curso-yocto/workspace/rpi-boot/
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/firmware/boot$ cd ~/curso-yocto/workspace/rpi-boot/
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/rpi-boot$ ls
+bcm2711-rpi-4-b.dtb  bootcode.bin  disable-bt.dtbo  fixup4.dat  start4.elf  u-boot.bin
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/rpi-boot$ cp b
+bcm2711-rpi-4-b.dtb  bootcode.bin         
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/rpi-boot$ cp disable-bt.dtbo /overlays/
+cp: cannot create regular file '/overlays/': Not a directory
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/rpi-boot$ mkdir -p overlays
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/rpi-boot$ cp disable-bt.dtbo /overlays/
+cp: cannot create regular file '/overlays/': Not a directory
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/rpi-boot$ ls
+bcm2711-rpi-4-b.dtb  bootcode.bin  disable-bt.dtbo  fixup4.dat  overlays  start4.elf  u-boot.bin
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/rpi-boot$ cp disable-bt.dtbo /overlays
+cp: cannot create regular file '/overlays': Permission denied
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/rpi-boot$ rmdir overlays/
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/rpi-boot$ mkdir overlays
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/rpi-boot$ cp disable-bt.dtbo /overlays
+cp: cannot create regular file '/overlays': Permission denied
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/rpi-boot$ cp disable-bt.dtbo overlays
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/rpi-boot$ ls
+bcm2711-rpi-4-b.dtb  bootcode.bin  disable-bt.dtbo  fixup4.dat  overlays  start4.elf  u-boot.bin
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/rpi-boot$ cd overlays/
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/rpi-boot/overlays$ ls
+disable-bt.dtbo
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/rpi-boot/overlays$ cd ..
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/rpi-boot$ rm disable-bt.dtbo 
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/rpi-boot$ ls
+bcm2711-rpi-4-b.dtb  bootcode.bin  fixup4.dat  overlays  start4.elf  u-boot.bin
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/rpi-boot$ cd ..
+aleromio@alejandro-Laptop:~/curso-yocto/workspace$ cd 
+firmware/                  rpi-boot/                  u-boot/                    yocto-introduction-course/ 
+aleromio@alejandro-Laptop:~/curso-yocto/workspace$ ls
+firmware  rpi-boot  u-boot  yocto-introduction-course
+aleromio@alejandro-Laptop:~/curso-yocto/workspace$ cd u-boot/
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot$ ls
+api   board  build  common     configs  doc      dts  examples  include  Kconfig  Licenses     Makefile  post    scripts  tools
+arch  boot   cmd    config.mk  disk     drivers  env  fs        Kbuild   lib      MAINTAINERS  net       README  test
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot$ cd b
+board/ boot/  build/ 
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot$ cd build/
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot/build$ ls
+arch   boot  common  drivers  env       fs                   include  Makefile  scripts  System.map  u-boot      u-boot.cfg  u-boot.lds  u-boot-nodtb.bin  u-boot.sym
+board  cmd   disk    dts      examples  generated_defconfig  lib      net       source   tools       u-boot.bin  u-boot.dtb  u-boot.map  u-boot.srec
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot/build$ cp u-boot.bin /home/aleromio/curso-yocto/workspace/rpi-boot/                                          
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot/build$ cd ..
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/u-boot$ cd ..
+aleromio@alejandro-Laptop:~/curso-yocto/workspace$ cd rpi-boot/
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/rpi-boot$ ls
+bcm2711-rpi-4-b.dtb  bootcode.bin  fixup4.dat  overlays  start4.elf  u-boot.bin
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/rpi-boot$ rm b
+bcm2711-rpi-4-b.dtb  bootcode.bin         
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/rpi-boot$ rm bootcode.bin 
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/rpi-boot$ ñs
+ñs: command not found
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/rpi-boot$ ls
+bcm2711-rpi-4-b.dtb  config.txt  fixup4.dat  overlays  start4.elf  u-boot.bin
+
+
+Task 2.3:
+
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/rpi-boot$ cat -A config.txt 
+enable_uart=1$
+kernel=u-boot.bin$
+arm_64bit=1$
+dtoverlay=disable-btaleromio@alejandro-Laptop:~/curso-yocto/workspace/rpi-boot$ cat -A config.txt 
+enable_uart=1$
+kernel=u-boot.bin$
+arm_64bit=1$
+dtoverlay=disable-bt$
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/rpi-boot$ cd overlays/
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/rpi-boot/overlays$ ls
+disable-bt.dtbo
+
+
+Task 2.4 and 2.5:
+
+aleromio@alejandro-Laptop:~/curso-yocto/workspace/rpi-boot/overlays$ cd /dev/
+aleromio@alejandro-Laptop:/dev$ ls
+autofs              drm_dp_aux1  i2c-10   loop0   loop22  loop36  loop6         nvme0      rtc       tty12  tty26  tty4   tty53  ttyprintk  ttyS21  ttyS7        vcs5   vcsu6
+block               drm_dp_aux2  i2c-2    loop1   loop23  loop37  loop7         nvme0n1    rtc0      tty13  tty27  tty40  tty54  ttyS0      ttyS22  ttyS8        vcs6   vfio
+btrfs-control       ecryptfs     i2c-3    loop10  loop24  loop38  loop8         nvme0n1p1  shm       tty14  tty28  tty41  tty55  ttyS1      ttyS23  ttyS9        vcsa   vga_arbiter
+bus                 fb0          i2c-4    loop11  loop25  loop39  loop9         nvme0n1p2  snapshot  tty15  tty29  tty42  tty56  ttyS10     ttyS24  udmabuf      vcsa1  vhci
+char                fd           i2c-5    loop12  loop26  loop4   loop-control  nvme0n1p3  snd       tty16  tty3   tty43  tty57  ttyS11     ttyS25  uhid         vcsa2  vhost-net
+console             full         i2c-6    loop13  loop27  loop40  mapper        nvme0n1p4  stderr    tty17  tty30  tty44  tty58  ttyS12     ttyS26  uinput       vcsa3  vhost-vsock
+core                fuse         i2c-7    loop14  loop28  loop41  mcelog        nvme0n1p5  stdin     tty18  tty31  tty45  tty59  ttyS13     ttyS27  urandom      vcsa4  video0
+cpu                 gpiochip0    i2c-8    loop15  loop29  loop42  media0        nvram      stdout    tty19  tty32  tty46  tty6   ttyS14     ttyS28  userfaultfd  vcsa5  video1
+cpu_dma_latency     hidraw0      i2c-9    loop16  loop3   loop43  mem           port       tpm0      tty2   tty33  tty47  tty60  ttyS15     ttyS29  userio       vcsa6  zero
+cpu_wakeup_latency  hidraw1      initctl  loop17  loop30  loop44  mmcblk0       ppp        tpmrm0    tty20  tty34  tty48  tty61  ttyS16     ttyS3   v4l          vcsu   zfs
+cuse                hpet         input    loop18  loop31  loop45  mmcblk0p1     psaux      tty       tty21  tty35  tty49  tty62  ttyS17     ttyS30  vcs          vcsu1
+disk                hugepages    kfd      loop19  loop32  loop46  mqueue        ptmx       tty0      tty22  tty36  tty5   tty63  ttyS18     ttyS31  vcs1         vcsu2
+dma_heap            hwrng        kmsg     loop2   loop33  loop47  net           pts        tty1      tty23  tty37  tty50  tty7   ttyS19     ttyS4   vcs2         vcsu3
+dri                 i2c-0        kvm      loop20  loop34  loop48  ng0n1         random     tty10     tty24  tty38  tty51  tty8   ttyS2      ttyS5   vcs3         vcsu4
+drm_dp_aux0         i2c-1        log      loop21  loop35  loop5   null          rfkill     tty11     tty25  tty39  tty52  tty9   ttyS20     ttyS6   vcs4         vcsu5
+aleromio@alejandro-Laptop:/dev$ ls
+autofs              drm_dp_aux1  i2c-10   loop0   loop22  loop36  loop6         nvme0n1p1  shm       tty14  tty28  tty41  tty55      ttyS1   ttyS23  ttyS9        vcsa   vga_arbiter
+block               drm_dp_aux2  i2c-2    loop1   loop23  loop37  loop7         nvme0n1p2  snapshot  tty15  tty29  tty42  tty56      ttyS10  ttyS24  udmabuf      vcsa1  vhci
+btrfs-control       ecryptfs     i2c-3    loop10  loop24  loop38  loop8         nvme0n1p3  snd       tty16  tty3   tty43  tty57      ttyS11  ttyS25  uhid         vcsa2  vhost-net
+bus                 fb0          i2c-4    loop11  loop25  loop39  loop9         nvme0n1p4  stderr    tty17  tty30  tty44  tty58      ttyS12  ttyS26  uinput       vcsa3  vhost-vsock
+char                fd           i2c-5    loop12  loop26  loop4   loop-control  nvme0n1p5  stdin     tty18  tty31  tty45  tty59      ttyS13  ttyS27  urandom      vcsa4  video0
+console             full         i2c-6    loop13  loop27  loop40  mapper        nvram      stdout    tty19  tty32  tty46  tty6       ttyS14  ttyS28  userfaultfd  vcsa5  video1
+core                fuse         i2c-7    loop14  loop28  loop41  mcelog        port       tpm0      tty2   tty33  tty47  tty60      ttyS15  ttyS29  userio       vcsa6  zero
+cpu                 gpiochip0    i2c-8    loop15  loop29  loop42  media0        ppp        tpmrm0    tty20  tty34  tty48  tty61      ttyS16  ttyS3   v4l          vcsu   zfs
+cpu_dma_latency     hidraw0      i2c-9    loop16  loop3   loop43  mem           psaux      tty       tty21  tty35  tty49  tty62      ttyS17  ttyS30  vcs          vcsu1
+cpu_wakeup_latency  hidraw1      initctl  loop17  loop30  loop44  mqueue        ptmx       tty0      tty22  tty36  tty5   tty63      ttyS18  ttyS31  vcs1         vcsu2
+cuse                hpet         input    loop18  loop31  loop45  net           pts        tty1      tty23  tty37  tty50  tty7       ttyS19  ttyS4   vcs2         vcsu3
+disk                hugepages    kfd      loop19  loop32  loop46  ng0n1         random     tty10     tty24  tty38  tty51  tty8       ttyS2   ttyS5   vcs3         vcsu4
+dma_heap            hwrng        kmsg     loop2   loop33  loop47  null          rfkill     tty11     tty25  tty39  tty52  tty9       ttyS20  ttyS6   vcs4         vcsu5
+dri                 i2c-0        kvm      loop20  loop34  loop48  nvme0         rtc        tty12     tty26  tty4   tty53  ttyprintk  ttyS21  ttyS7   vcs5         vcsu6
+drm_dp_aux0         i2c-1        log      loop21  loop35  loop5   nvme0n1       rtc0       tty13     tty27  tty40  tty54  ttyS0      ttyS22  ttyS8   vcs6         vfio
+aleromio@alejandro-Laptop:/dev$ sudo umount /dev/mmcblk0p1
+aleromio@alejandro-Laptop:/dev$ lsblk /dev/mmcblk0
+NAME        MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+mmcblk0     179:0    0  7.2G  0 disk 
+└─mmcblk0p1 179:1    0  7.2G  0 part 
+aleromio@alejandro-Laptop:/dev$ sudo parted /dev/mmcblk0 --script mklabel msdos mkpart primary fat32 1MiB 100%
+aleromio@alejandro-Laptop:/dev$ lsblk /dev/mmcblk0
+NAME        MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+mmcblk0     179:0    0  7.2G  0 disk 
+└─mmcblk0p1 179:1    0  7.2G  0 part 
+aleromio@alejandro-Laptop:/dev$ ls
+autofs              drm_dp_aux1  i2c-10   loop0   loop22  loop36  loop6         nvme0      rtc       tty12  tty26  tty4   tty53  ttyprintk  ttyS21  ttyS7        vcs5   vcsu6
+block               drm_dp_aux2  i2c-2    loop1   loop23  loop37  loop7         nvme0n1    rtc0      tty13  tty27  tty40  tty54  ttyS0      ttyS22  ttyS8        vcs6   vfio
+btrfs-control       ecryptfs     i2c-3    loop10  loop24  loop38  loop8         nvme0n1p1  shm       tty14  tty28  tty41  tty55  ttyS1      ttyS23  ttyS9        vcsa   vga_arbiter
+bus                 fb0          i2c-4    loop11  loop25  loop39  loop9         nvme0n1p2  snapshot  tty15  tty29  tty42  tty56  ttyS10     ttyS24  udmabuf      vcsa1  vhci
+char                fd           i2c-5    loop12  loop26  loop4   loop-control  nvme0n1p3  snd       tty16  tty3   tty43  tty57  ttyS11     ttyS25  uhid         vcsa2  vhost-net
+console             full         i2c-6    loop13  loop27  loop40  mapper        nvme0n1p4  stderr    tty17  tty30  tty44  tty58  ttyS12     ttyS26  uinput       vcsa3  vhost-vsock
+core                fuse         i2c-7    loop14  loop28  loop41  mcelog        nvme0n1p5  stdin     tty18  tty31  tty45  tty59  ttyS13     ttyS27  urandom      vcsa4  video0
+cpu                 gpiochip0    i2c-8    loop15  loop29  loop42  media0        nvram      stdout    tty19  tty32  tty46  tty6   ttyS14     ttyS28  userfaultfd  vcsa5  video1
+cpu_dma_latency     hidraw0      i2c-9    loop16  loop3   loop43  mem           port       tpm0      tty2   tty33  tty47  tty60  ttyS15     ttyS29  userio       vcsa6  zero
+cpu_wakeup_latency  hidraw1      initctl  loop17  loop30  loop44  mmcblk0       ppp        tpmrm0    tty20  tty34  tty48  tty61  ttyS16     ttyS3   v4l          vcsu   zfs
+cuse                hpet         input    loop18  loop31  loop45  mmcblk0p1     psaux      tty       tty21  tty35  tty49  tty62  ttyS17     ttyS30  vcs          vcsu1
+disk                hugepages    kfd      loop19  loop32  loop46  mqueue        ptmx       tty0      tty22  tty36  tty5   tty63  ttyS18     ttyS31  vcs1         vcsu2
+dma_heap            hwrng        kmsg     loop2   loop33  loop47  net           pts        tty1      tty23  tty37  tty50  tty7   ttyS19     ttyS4   vcs2         vcsu3
+dri                 i2c-0        kvm      loop20  loop34  loop48  ng0n1         random     tty10     tty24  tty38  tty51  tty8   ttyS2      ttyS5   vcs3         vcsu4
+drm_dp_aux0         i2c-1        log      loop21  loop35  loop5   null          rfkill     tty11     tty25  tty39  tty52  tty9   ttyS20     ttyS6   vcs4         vcsu5
+aleromio@alejandro-Laptop:/dev$ lsblk /dev/mmcblk0
+NAME        MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+mmcblk0     179:0    0  7.2G  0 disk 
+└─mmcblk0p1 179:1    0  7.2G  0 part 
+aleromio@alejandro-Laptop:/dev$ sudo mkfs.vfat -F 32 /dev/mmcblk0p1
+mkfs.fat 4.2 (2021-01-31)
+aleromio@alejandro-Laptop:/dev$ lsblk -f /dev/mmcblk0
+NAME        FSTYPE FSVER LABEL UUID                                 FSAVAIL FSUSE% MOUNTPOINTS
+mmcblk0                                                                            
+└─mmcblk0p1 vfat   FAT32       1CDA-BAE0                                           
+aleromio@alejandro-Laptop:/dev$ sudo parted /dev/mmcblk0 print
+Model: SD SD8GB (sd/mmc)
+Disk /dev/mmcblk0: 7743MB
+Sector size (logical/physical): 512B/512B
+Partition Table: msdos
+Disk Flags: 
+
+Number  Start   End     Size    Type     File system  Flags
+ 1      1049kB  7743MB  7742MB  primary  fat32        lba
+
+aleromio@alejandro-Laptop:/dev$ sudo mkdir -p /mnt/boot
+aleromio@alejandro-Laptop:/dev$ lsblk -f /dev/mmcblk0
+NAME        FSTYPE FSVER LABEL UUID                                 FSAVAIL FSUSE% MOUNTPOINTS
+mmcblk0                                                                            
+└─mmcblk0p1 vfat   FAT32       1CDA-BAE0                                           
+aleromio@alejandro-Laptop:/dev$ lsblk /dev/mmcblk0
+NAME        MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+mmcblk0     179:0    0  7.2G  0 disk 
+└─mmcblk0p1 179:1    0  7.2G  0 part 
+aleromio@alejandro-Laptop:/dev$ sudo mount /dev/mmcblk0p1 /mnt/boot
+aleromio@alejandro-Laptop:/dev$ lsblk /dev/mmcblk0
+NAME        MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+mmcblk0     179:0    0  7.2G  0 disk 
+└─mmcblk0p1 179:1    0  7.2G  0 part /mnt/boot
+aleromio@alejandro-Laptop:/dev$ sudo cp -r ~/curso-yocto/workspace/rpi-boot/* /mnt/boot/
+aleromio@alejandro-Laptop:/dev$ sync
+aleromio@alejandro-Laptop:/dev$ cd /mnt/boot/
+aleromio@alejandro-Laptop:/mnt/boot$ ls
+bcm2711-rpi-4-b.dtb  config.txt  fixup4.dat  overlays  start4.elf  u-boot.bin
+aleromio@alejandro-Laptop:/mnt/boot$ sync
+aleromio@alejandro-Laptop:/mnt/boot$ ls
+bcm2711-rpi-4-b.dtb  config.txt  fixup4.dat  overlays  start4.elf  u-boot.bin
+aleromio@alejandro-Laptop:/mnt/boot$ 
+aleromio@alejandro-Laptop:/mnt/boot$ cd overlays/
+aleromio@alejandro-Laptop:/mnt/boot/overlays$ ls
+disable-bt.dtbo
+aleromio@alejandro-Laptop:/mnt/boot/overlays$ cd ..
+aleromio@alejandro-Laptop:/mnt/boot$ cd /home/aleromio/curso-yocto/workspace/
+aleromio@alejandro-Laptop:~/curso-yocto/workspace$ sudo umount /mnt/boot
+
+
